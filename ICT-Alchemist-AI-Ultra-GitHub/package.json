@@ -1,0 +1,63 @@
+{
+  "name": "ict-alchemist-ai-ultra",
+  "version": "1.0.0",
+  "description": "Real-time ICT x Alchemist charting indicator app with MTF mode, Forex/Gold connector, and AI Ultra Analyst.",
+  "main": "main.js",
+  "author": "ICT x Alchemist",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "electron": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.ictalchemist.aiultra",
+    "productName": "ICT x Alchemist AI Ultra",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "server.js",
+      "index.html",
+      "styles.css",
+      "app.js",
+      "chart.js",
+      "datafeed.js",
+      "indicator.js",
+      "ai-ultra.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "ICT-Alchemist-AI-Ultra-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.finance"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Finance"
+    }
+  }
+}
